@@ -43,6 +43,7 @@ export default function App() {
 function Planner({ user, onSignOut }) {
   const {
     tasks,
+    storageWarning,
     addTask,
     saveOccurrence,
     deleteOccurrence,
@@ -66,9 +67,9 @@ function Planner({ user, onSignOut }) {
           occurrence={occurrence}
           defaultDate={view.date ?? selectedDate}
           onSave={(values, scope) => {
-            if (occurrence) saveOccurrence(occurrence, values, scope)
-            else addTask(values)
-            goWeek()
+            const saved = occurrence ? saveOccurrence(occurrence, values, scope) : addTask(values)
+            if (saved) goWeek()
+            return saved
           }}
           onDelete={
             occurrence
@@ -89,6 +90,7 @@ function Planner({ user, onSignOut }) {
       user={user}
       onSignOut={onSignOut}
       tasks={tasks}
+      storageWarning={storageWarning}
       selectedDate={selectedDate}
       onSelectDate={setSelectedDate}
       onToggle={toggleOccurrence}

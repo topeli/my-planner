@@ -82,6 +82,7 @@ export default function WeekScreen({
   user,
   onSignOut,
   tasks,
+  storageWarning,
   selectedDate,
   onSelectDate,
   onToggle,
@@ -215,6 +216,12 @@ export default function WeekScreen({
             Выйти
           </Button>
         </div>
+
+        {storageWarning && (
+          <p className="field-error" role="alert">
+            Не удалось записать изменения в браузер. Они могут пропасть после обновления страницы.
+          </p>
+        )}
 
         {/* Шапка и полоса дней; во время перетаскивания прилипают к верху. */}
         <div className="week-nav">

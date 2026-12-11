@@ -64,6 +64,7 @@ export default function TaskScreen({ occurrence, defaultDate, onSave, onCancel, 
   const [values, setValues] = useState(initial)
   // Ошибки появляются только после нажатия «Сохранить».
   const [errors, setErrors] = useState({})
+  const [saveFailed, setSaveFailed] = useState(false)
   const [confirmExit, setConfirmExit] = useState(false)
   // Окно выбора для дня серии: { mode: 'save', values } | { mode: 'delete' } | null.
   const [scopeDialog, setScopeDialog] = useState(null)
@@ -130,7 +131,11 @@ export default function TaskScreen({ occurrence, defaultDate, onSave, onCancel, 
       setScopeDialog({ mode: 'save', values: result })
       return
     }
-    onSave(result, null)
+    save(result, null)
+  }
+
+  function save(result, scope) {
+    setSaveFailed(onSave(result, scope) === false)
   }
 
   // «‹ Назад» и «Отмена»: без изменений — сразу выход, с изменениями — вопрос.
@@ -142,7 +147,7 @@ export default function TaskScreen({ occurrence, defaultDate, onSave, onCancel, 
   function applyScope(scope) {
     const dialog = scopeDialog
     setScopeDialog(null)
-    if (dialog?.mode === 'save') onSave(dialog.values, scope)
+    if (dialog?.mode === 'save') save(dialog.values, scope)
     else if (dialog?.mode === 'delete') onDelete(scope)
   }
 
@@ -331,6 +336,12 @@ export default function TaskScreen({ occurrence, defaultDate, onSave, onCancel, 
             onChange={(e) => setField('note', e.target.value)}
           />
         </div>
+
+        {saveFailed && (
+          <p className="field-error" role="alert">
+            Не удалось сохранить дело в браузере. Введённые данные остались в форме. Попробуйте ещё раз.
+          </p>
+        )}
 
         <div className="form-actions">
           <Button type="submit" size="pill" disabled={!canSave} className="disabled:opacity-40">

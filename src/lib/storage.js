@@ -25,8 +25,9 @@ function read(key) {
 function write(key, value) {
   try {
     localStorage.setItem(key, value)
+    return true
   } catch {
-    // Хранилище недоступно (приватный режим и т.п.) — работаем только в памяти.
+    return false
   }
 }
 
@@ -34,7 +35,7 @@ function remove(key) {
   try {
     localStorage.removeItem(key)
   } catch {
-    // см. write
+    // Удаление недоступно, если браузер заблокировал хранилище.
   }
 }
 
@@ -55,7 +56,7 @@ export function loadTasks(userId) {
 }
 
 export function saveTasks(userId, tasks) {
-  write(userKey(userId, 'tasks'), JSON.stringify(tasks))
+  return write(userKey(userId, 'tasks'), JSON.stringify(tasks))
 }
 
 export function isSeeded(userId) {
@@ -118,5 +119,5 @@ export function loadIcsDeleted(userId) {
 }
 
 export function saveIcsDeleted(userId, uids) {
-  write(userKey(userId, 'icsDeleted'), JSON.stringify(uids))
+  return write(userKey(userId, 'icsDeleted'), JSON.stringify(uids))
 }

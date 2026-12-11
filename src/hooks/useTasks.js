@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { isSeeded, loadIcsDeleted, loadTasks, markSeeded, saveIcsDeleted, saveTasks } from '../lib/storage.js'
 import { createDemoTasks } from '../lib/seed.js'
 import { migrateTasks } from '../lib/tasks.js'
@@ -9,13 +9,10 @@ import { toISODate } from '../lib/dates.js'
 // Дела пользователя: миграция при каждой загрузке; демо-дела — один раз,
 // если у пользователя ещё нет ни одного дела.
 function initTasks(userId) {
-  let tasks = migrateTasks(loadTasks(userId))
-  if (!isSeeded(userId)) {
-    if (tasks.length === 0) tasks = migrateTasks(createDemoTasks(new Date()))
-    saveTasks(userId, tasks)
-    markSeeded(userId)
-  }
-  return tasks
+  const tasks = migrateTasks(loadTasks(userId))
+  return !isSeeded(userId) && tasks.length === 0
+    ? migrateTasks(createDemoTasks(new Date()))
+    : tasks
 }
 
 const today = () => toISODate(new Date())
@@ -28,22 +25,42 @@ export function useTasks(userId) {
   const [tasks, setTasks] = useState(() => initTasks(userId))
   // UID удалённых импортированных занятий (не возвращаются при импорте).
   const [icsDeleted, setIcsDeleted] = useState(() => loadIcsDeleted(userId))
+  const [tasksWriteFailed, setTasksWriteFailed] = useState(false)
+  const [icsWriteFailed, setIcsWriteFailed] = useState(false)
+  // Массив, уже записанный синхронно из формы, эффект не записывает повторно.
+  const persisted = useRef({ tasks: null, icsDeleted: null })
+
+  const persistTasks = useCallback((next) => {
+    if (!saveTasks(userId, next)) return false
+    persisted.current.tasks = next
+    if (!isSeeded(userId)) markSeeded(userId)
+    return true
+  }, [userId])
 
   useEffect(() => {
-    saveTasks(userId, tasks)
-  }, [userId, tasks])
+    if (persisted.current.tasks !== tasks) setTasksWriteFailed(!persistTasks(tasks))
+  }, [persistTasks, tasks])
 
   useEffect(() => {
-    saveIcsDeleted(userId, icsDeleted)
-  }, [userId, icsDeleted])
+    if (persisted.current.icsDeleted === icsDeleted) return
+    const saved = saveIcsDeleted(userId, icsDeleted)
+    if (saved) persisted.current.icsDeleted = icsDeleted
+    setIcsWriteFailed(!saved)
+  }, [userId, icsDeleted, tasks])
 
-  const addTask = useCallback((values) => {
-    setTasks((prev) => addTaskTo(prev, values))
-  }, [])
+  const commitForm = useCallback((next) => {
+    if (!persistTasks(next)) return false
+    setTasks(next)
+    setTasksWriteFailed(false)
+    return true
+  }, [persistTasks])
 
-  const saveOccurrence = useCallback((occ, values, scope) => {
-    setTasks((prev) => saveIn(prev, occ, values, scope, today()))
-  }, [])
+  const addTask = useCallback((values) => commitForm(addTaskTo(tasks, values)), [commitForm, tasks])
+
+  const saveOccurrence = useCallback(
+    (occ, values, scope) => commitForm(saveIn(tasks, occ, values, scope, today())),
+    [commitForm, tasks],
+  )
 
   // Удаление по нажатию: считаем от текущего списка, чтобы запомнить UID
   // удалённого импортированного занятия без побочных эффектов в setTasks.
@@ -79,6 +96,7 @@ export function useTasks(userId) {
 
   return {
     tasks,
+    storageWarning: tasksWriteFailed || icsWriteFailed,
     addTask,
     saveOccurrence,
     deleteOccurrence,
