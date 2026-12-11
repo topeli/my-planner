@@ -1,13 +1,8 @@
 import { expect, test } from '@playwright/test'
+import { openDemoPlanner } from './planner-actions.js'
 
 test('дело и отметка выполнения сохраняются после обновления', async ({ page }) => {
-  await test.step('Войти в демопрофиль', async () => {
-    await page.goto('./')
-    await page.getByLabel('Логин', { exact: true }).fill('demo')
-    await page.getByLabel('Пароль', { exact: true }).fill('demo')
-    await page.getByRole('button', { name: 'Войти', exact: true }).click()
-    await expect(page.getByRole('button', { name: 'Выйти', exact: true })).toBeVisible()
-  })
+  await test.step('Войти в демопрофиль', () => openDemoPlanner(page))
 
   const title = 'Проверка сохранения дела'
   const completed = page.getByRole('checkbox', { name: `Снять отметку: ${title}`, exact: true })
