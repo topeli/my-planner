@@ -82,7 +82,8 @@ export default function LoginScreen({ onSignedIn, onRegister }) {
 
       <div className="auth-notes">
         <p className="field-hint">Демо-аккаунт: demo / demo</p>
-        <p className="field-hint">Данные хранятся только в этом браузере</p>
+        <p className="field-hint">Профили учебные. Данные хранятся только в этом браузере.</p>
+        <p className="field-hint">Используйте вымышленные данные и пароли.</p>
       </div>
     </div>
   )
