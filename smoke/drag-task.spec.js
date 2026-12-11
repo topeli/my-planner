@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test'
-import { openDemoPlanner } from './planner-actions.js'
+import { openTestPlanner } from './planner-actions.js'
 
 test.use({ timezoneId: 'UTC' })
 
 test('перетаскивание переносит дело из одного дня в другой и сохраняет перенос', async ({ page }) => {
   // Понедельник и вторник доступны для переноса при любом дне запуска CI.
   await page.clock.setFixedTime(new Date('2026-11-16T12:00:00Z'))
-  await openDemoPlanner(page)
+  await openTestPlanner(page)
 
   const title = 'Дело для переноса'
   await page.getByRole('button', { name: 'Добавить дело' }).click()

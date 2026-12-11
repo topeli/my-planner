@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
-import { openDemoPlanner } from './planner-actions.js'
+import { openTestPlanner } from './planner-actions.js'
 
 test('дело и отметка выполнения сохраняются после обновления', async ({ page }) => {
-  await test.step('Войти в демопрофиль', () => openDemoPlanner(page))
+  await test.step('Войти в тестовый профиль', () => openTestPlanner(page))
 
   const title = 'Проверка сохранения дела'
   const completed = page.getByRole('checkbox', { name: `Снять отметку: ${title}`, exact: true })

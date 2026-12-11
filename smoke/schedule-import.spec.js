@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
-import { openDemoPlanner } from './planner-actions.js'
+import { openTestPlanner } from './planner-actions.js'
 
 const schedule = fileURLToPath(new URL('../docs/sample-schedule.ics', import.meta.url))
 const brokenSchedule = fileURLToPath(new URL('../docs/sample-broken.ics', import.meta.url))
@@ -12,7 +12,7 @@ test.use({ timezoneId: 'UTC' })
 test.beforeEach(async ({ page }) => {
   // Даты в учебном .ics фиксированы. Проверка должна работать и после конца семестра.
   await page.clock.setFixedTime(new Date('2026-11-16T12:00:00Z'))
-  await openDemoPlanner(page)
+  await openTestPlanner(page)
 })
 
 async function selectSchedule(page, file) {
