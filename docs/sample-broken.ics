@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Example University//Schedule Demo//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Демо-расписание
+BEGIN:VEVENT
+UID:9000003@schedule.example.edu
+DTSTART:20261116T063000Z
+DTEND:20261116T075000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Теория вероятностей и математическа
+ я статистика для анализа данных (рус)
+LOCATION:Г305\, Учебная ул.\, д. 1

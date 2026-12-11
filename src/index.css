@@ -1,0 +1,667 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Тема из DESIGN.md (единственная, тёмная). Значения — токены DESIGN.md;
+ * новые цвета здесь не придумываем. Переменные shadcn/ui привязаны к токенам.
+ */
+:root {
+  color-scheme: dark;
+  --radius: 1rem;
+
+  /* Токены DESIGN.md */
+  --surface: #1f1b24;
+  --surface-high: #2b2631;
+  --on-surface: #f4f1f6;
+  --on-surface-variant: #b5aebd;
+  --outline-done: #4f4858;
+  --on-primary: #1a0f14;
+  --error-container: #3a1d22;
+  --heat-0: #2b2631;
+  --heat-1: #4a2636;
+  --heat-2: #7c3155;
+  --heat-3: #e0457f;
+  --badge: #f4f1f6;
+  --on-badge: #16131a;
+
+  /* Переменные shadcn/ui → токены */
+  --background: #141118;
+  --foreground: var(--on-surface);
+  --card: var(--surface);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-high);
+  --popover-foreground: var(--on-surface);
+  --primary: #ff7aa8;
+  --primary-foreground: var(--on-primary);
+  --secondary: var(--surface-high);
+  --secondary-foreground: var(--on-surface);
+  --muted: var(--surface-high);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface);
+  --accent-foreground: var(--on-surface);
+  --destructive: #ff6b6b;
+  --border: var(--outline-done);
+  --input: var(--surface-high);
+  --ring: var(--primary);
+}
+
+@theme inline {
+  --font-sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-error-container: var(--error-container);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-size: 16px;
+    line-height: 1.35;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ---------- Компоновка (DESIGN.md → Layout, Components) ---------- */
+
+.screen {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 16px 16px 24px;
+  background: var(--background);
+}
+
+/* --- Строка пользователя над шапкой недели (DESIGN.md → user-bar) --- */
+.user-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: -8px -4px 4px 0;
+}
+
+.user-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+/* --- Экраны «Вход» и «Регистрация» --- */
+.auth-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 48px 0 24px;
+}
+
+.auth-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.auth-subtitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--on-surface-variant);
+}
+
+.auth-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.auth-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.auth-notes p {
+  margin: 0;
+}
+
+/* --- Шапка недели --- */
+.week-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.week-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+/* --- Полоса дней: кружки 38px, тепловая карта, бейдж --- */
+.day-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+/* Шапка + полоса дней. Поля и отрицательные отступы не меняют раскладку,
+   но дают фон, когда блок прилипает к верху во время перетаскивания. */
+.week-nav {
+  margin: -8px -16px 16px;
+  padding: 8px 16px;
+  background: var(--background);
+}
+
+.screen.is-dragging .week-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--on-surface);
+}
+
+.day-cell:focus-visible {
+  outline: 2px dashed var(--primary);
+  outline-offset: 2px;
+}
+
+.day-cell-wd {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--on-surface-variant);
+}
+
+.day-circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background: var(--heat-0);
+  color: var(--on-surface);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.day-cell.heat-1 .day-circle { background: var(--heat-1); }
+.day-cell.heat-2 .day-circle { background: var(--heat-2); }
+.day-cell.heat-3 .day-circle { background: var(--heat-3); color: var(--on-primary); }
+
+/* Выбранный день: розовое кольцо 2px с зазором 2px + жирное число */
+.day-cell.is-selected .day-circle {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  font-weight: 800;
+}
+
+/* Сегодня: подчёркнутое число цвета текста кружка */
+.day-cell.is-today .day-num {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Бейдж: правый край закреплён у края кружка, при двух цифрах растёт влево */
+.day-badge {
+  position: absolute;
+  top: -5px;
+  right: -2px;
+  box-sizing: border-box;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border: 2px solid var(--background);
+  border-radius: 9999px;
+  background: var(--badge);
+  color: var(--on-badge);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- День --- */
+.day-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.day-progress {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.empty {
+  margin: 8px 0 12px;
+  color: var(--on-surface-variant);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Таблетка дела: тёмная, рамка 1.5px цвета категории (--cat) */
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 4px 16px 4px 14px;
+  border: 1.5px solid var(--cat);
+  border-radius: 26px;
+  background: var(--surface);
+}
+
+.task.is-done {
+  border-color: var(--outline-done);
+}
+
+.task-body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.task-time {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface-variant);
+}
+
+/* Название в списке — не больше 2 строк, дальше многоточие (DESIGN.md).
+   Полный текст виден в форме дела; экранный диктор читает его целиком. */
+.task-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* Название + метка повтора: метка в той же строке, если помещается,
+   иначе целиком переходит на следующую (DESIGN.md → repeat-chip). */
+.task-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.task-main .task-title {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.task-repeat-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border: 1px solid var(--outline-done);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Иконка заметки (DESIGN.md → note-icon). */
+.task-note-icon {
+  flex: none;
+  color: var(--on-surface-variant);
+}
+
+.task-cat {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cat);
+  white-space: nowrap;
+}
+
+.task.is-done .task-title {
+  text-decoration: line-through;
+  color: var(--on-surface-variant);
+}
+
+.task.is-done .task-cat {
+  color: var(--on-surface-variant);
+}
+
+.add-row {
+  margin-top: 8px;
+}
+
+/* --- Импорт расписания (DESIGN.md → Components, «Импорт расписания») --- */
+
+/* Текстовая кнопка по центру под списком дня. */
+.import-row {
+  display: flex;
+  margin: 16px auto 0;
+}
+
+.import-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+
+.import-stats,
+.import-subjects {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.import-subjects {
+  margin-top: 8px;
+}
+
+.import-stats li,
+.import-subjects li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.import-stats li > :first-child {
+  color: var(--on-surface-variant);
+}
+
+.import-subjects li > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.import-num {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.import-note {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--on-surface-variant);
+}
+
+/* --- Перетаскивание дела на день (DESIGN.md → Components, «Перетаскивание») --- */
+
+/* Долгое нажатие на Android: без системного меню и выделения текста. */
+.task-body {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* Место дела в списке, пока его тащат. */
+.task.is-lifted {
+  opacity: 0.4;
+}
+
+/* «Приподнятое» дело над пальцем: компактная таблетка, без тени. */
+.task-lifted {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 200px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--cat);
+  border-radius: 9999px;
+  background: var(--surface-high);
+  color: var(--on-surface);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.task-lifted-time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface-variant);
+}
+
+.task-lifted-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-lifted-target {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Пока тащат: кольцо выбранного дня скрыто, прошедшие дни приглушены. */
+.screen.is-dragging .day-cell.is-selected .day-circle {
+  outline: none;
+}
+
+.screen.is-dragging .day-cell.is-past {
+  opacity: 0.4;
+}
+
+.day-circle {
+  transition: transform 120ms ease-out;
+}
+
+/* День под пальцем: розовое кольцо и увеличенный кружок. */
+.screen.is-dragging .day-cell.is-drop-target .day-circle {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  transform: scale(1.15);
+}
+
+/* Стрелка ‹ / › под пальцем: кольцо, неделя листается. */
+.week-arrow.is-drop-target {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Название дела в окне времени — не больше 2 строк. */
+.move-task-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* --- Форма дела --- */
+.form-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.form-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+
+/* Подсказки под полями: field-hint — обычная (вторичный цвет),
+   field-error — ошибка после попытки сохранить (красная). */
+.field-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.field-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: -10px;
+}
+
+.field-hint,
+.field-error,
+.field-counter {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.field-hint,
+.field-counter {
+  color: var(--on-surface-variant);
+}
+
+.field-error {
+  color: var(--destructive);
+}
+
+.field-counter {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Окно выбора для дня серии: кнопки во всю ширину друг под другом. */
+.scope-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}

@@ -1,0 +1,202 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Example University//Schedule Demo//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Демо-расписание
+BEGIN:VEVENT
+UID:9000001@schedule.example.edu
+DTSTART:20261110T063000Z
+DTEND:20261110T075000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Теория вероятностей и математическа
+ я статистика для анализа данных (рус)
+LOCATION:Г305\, Учебная ул.\, д. 1
+DESCRIPTION:Лекция\nИванова Мария Петровна
+END:VEVENT
+BEGIN:VEVENT
+UID:9000002@schedule.example.edu
+DTSTART:20261112T081000Z
+DTEND:20261112T093000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Базы данных (рус)
+LOCATION:https://meet.example.com/j/100200300
+DESCRIPTION:Проведение семинаров (студенты)\nС
+ мирнов Олег Андреевич\nhttps://meet.example.com/j/10020
+ 0300
+URL:https://meet.example.com/j/100200300
+END:VEVENT
+BEGIN:VEVENT
+UID:9000003@schedule.example.edu
+DTSTART:20261116T063000Z
+DTEND:20261116T075000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Теория вероятностей и математическа
+ я статистика для анализа данных (рус)
+LOCATION:Г305\, Учебная ул.\, д. 1
+DESCRIPTION:Лекция\nИванова Мария Петровна
+END:VEVENT
+BEGIN:VEVENT
+UID:9000004@schedule.example.edu
+DTSTART:20261116T081000Z
+DTEND:20261116T093000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Базы данных (рус)
+LOCATION:https://meet.example.com/j/100200300
+DESCRIPTION:Проведение семинаров (студенты)\nС
+ мирнов Олег Андреевич\nhttps://meet.example.com/j/10020
+ 0300
+URL:https://meet.example.com/j/100200300
+END:VEVENT
+BEGIN:VEVENT
+UID:9000005@schedule.example.edu
+DTSTART:20261117T100000Z
+DTEND:20261117T112000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Основы дизайна интерфейсов (рус)
+DESCRIPTION:Лекция\nОрлов Павел Сергеевич
+END:VEVENT
+BEGIN:VEVENT
+UID:9000006@schedule.example.edu
+DTSTART:20261118T114000Z
+DTEND:20261118T130000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Английский язык (рус)
+LOCATION:Б112\, Учебная ул.\, д. 1\, корпус Б
+DESCRIPTION:Проведение семинаров (студенты)\nК
+ узнецова Елена Викторовна
+END:VEVENT
+BEGIN:VEVENT
+UID:9000007@schedule.example.edu
+DTSTART:20261119T132000Z
+DTEND:20261119T144000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Базы данных (рус)
+LOCATION:Г305\, Учебная ул.\, д. 1
+DESCRIPTION:Текущий рубежный контроль\nСмирно
+ в Олег Андреевич
+END:VEVENT
+BEGIN:VEVENT
+UID:9000008@schedule.example.edu
+DTSTART:20261120T081000Z
+DTEND:20261120T093000Z
+DTSTAMP:20261115T090000Z
+SUMMARY:Теория вероятностей и математическа
+ я статистика для анализа данных (рус)
+LOCATION:Б112\, Учебная ул.\, д. 1\, корпус Б
+DESCRIPTION:Проведение семинаров (студенты)\nИ
+ ванова Мария Петровна
+END:VEVENT
+BEGIN:VEVENT
+UID:9000009@schedule.example.edu
+DTSTART:20261123T063000Z
+DTEND:20261123T075000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Теория вероятностей и математическа
+ я статистика для анализа данных (рус)
+LOCATION:Г305\, Учебная ул.\, д. 1
+DESCRIPTION:Лекция\nИванова Мария Петровна
+END:VEVENT
+BEGIN:VEVENT
+UID:9000010@schedule.example.edu
+DTSTART:20261123T081000Z
+DTEND:20261123T093000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Базы данных (рус)
+LOCATION:https://meet.example.com/j/100200300
+DESCRIPTION:Проведение семинаров (студенты)\nС
+ мирнов Олег Андреевич\nhttps://meet.example.com/j/40050
+ 0600
+URL:https://meet.example.com/j/100200300
+END:VEVENT
+BEGIN:VEVENT
+UID:9000011@schedule.example.edu
+DTSTART:20261124T100000Z
+DTEND:20261124T112000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Основы дизайна интерфейсов (рус)
+DESCRIPTION:Лекция\nОрлов Павел Сергеевич
+END:VEVENT
+BEGIN:VEVENT
+UID:9000012@schedule.example.edu
+DTSTART:20261125T114000Z
+DTEND:20261125T130000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Английский язык (рус)
+LOCATION:Б112\, Учебная ул.\, д. 1\, корпус Б
+DESCRIPTION:Проведение семинаров (студенты)\nК
+ узнецова Елена Викторовна
+END:VEVENT
+BEGIN:VEVENT
+UID:9000013@schedule.example.edu
+DTSTART:20261126T151000Z
+DTEND:20261126T163000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Основы дизайна интерфейсов (рус)
+LOCATION:https://meet.example.com/j/100200300
+DESCRIPTION:Консультация\nОрлов Павел Сергеев
+ ич\nhttps://meet.example.com/j/100200300
+URL:https://meet.example.com/j/100200300
+END:VEVENT
+BEGIN:VEVENT
+UID:9000014@schedule.example.edu
+DTSTART:20261127T063000Z
+DTEND:20261127T075000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Теория вероятностей и математическа
+ я статистика для анализа данных (рус)
+LOCATION:Г305\, Учебная ул.\, д. 1
+DESCRIPTION:Проведение семинаров (студенты)\nИ
+ ванова Мария Петровна
+STATUS:CANCELLED
+END:VEVENT
+BEGIN:VEVENT
+UID:9000015@schedule.example.edu
+DTSTART:20261130T063000Z
+DTEND:20261130T075000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Теория вероятностей и математическа
+ я статистика для анализа данных (рус)
+LOCATION:Г305\, Учебная ул.\, д. 1
+DESCRIPTION:Лекция\nИванова Мария Петровна
+END:VEVENT
+BEGIN:VEVENT
+UID:9000016@schedule.example.edu
+DTSTART:20261201T100000Z
+DTEND:20261201T112000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Основы дизайна интерфейсов (рус)
+DESCRIPTION:Проведение семинаров (студенты)\nО
+ рлов Павел Сергеевич
+END:VEVENT
+BEGIN:VEVENT
+UID:9000017@schedule.example.edu
+DTSTART:20261202T114000Z
+DTEND:20261202T134000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Английский язык (рус)
+LOCATION:Б112\, Учебная ул.\, д. 1\, корпус Б
+DESCRIPTION:Текущий рубежный контроль\nКузнец
+ ова Елена Викторовна
+END:VEVENT
+BEGIN:VEVENT
+UID:9000018@schedule.example.edu
+DTSTART:20261222T063000Z
+DTEND:20261222T094000Z
+DTSTAMP:20261101T090000Z
+SUMMARY:Теория вероятностей и математическа
+ я статистика для анализа данных (рус)
+LOCATION:Г305\, Учебная ул.\, д. 1
+DESCRIPTION:Экзамен письменный\nИванова Мария 
+ Петровна
+END:VEVENT
+BEGIN:VEVENT
+UID:9000019@schedule.example.edu
+DTSTART:20261203T132000Z
+DTEND:20261203T144000Z
+DTSTAMP:20261115T090000Z
+SUMMARY:Базы данных (рус)
+LOCATION:Г305\, Учебная ул.\, д. 1
+DESCRIPTION:Лекция\nСмирнов Олег Андреевич
+END:VEVENT
+END:VCALENDAR
